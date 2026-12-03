@@ -1,59 +1,74 @@
-import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
+import { lazy, Suspense, type ReactNode } from "react";
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from "react-router-dom";
 import type { ServiceStatus } from "@tollbooth-dpyc/web";
-import { AppShell, LanguageChooser, Tx, Wallet } from "@tollbooth-dpyc/web/react";
+import { AppShell, LanguageChooser, TourProvider, Tx, useTour } from "@tollbooth-dpyc/web/react";
 import { useT, WORDS } from "./i18n";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import CatalogPage from "./components/CatalogPage";
+import HowToPage, { HelpIndex } from "./components/HowTo";
+import { TOURS } from "./lib/tour/copy";
 
 // Each page past the catalog is its own chunk, fetched the first time it opens.
 const DesignsPage = lazy(() => import("./components/DesignsPage"));
 const BenchPage = lazy(() => import("./components/BenchPage"));
 const ProfilePage = lazy(() => import("./components/ProfilePage"));
-
+const WalletPage = lazy(() => import("./components/WalletPage"));
 // The session, the sign-in gate, the theme, the avatar and the debug log are
 // the package's AppShell; Roastify brings its routes, its hero and its footer.
 export default function App() {
   const t = useT();
   return (
-    <AppShell
-      theme="dark"
-      gateOptions={{ welcome: t("ui.app.welcome") }}
-      classNames={{ root: "bg-stone-50 dark:bg-zinc-950 text-stone-900 dark:text-zinc-100 transition-colors" }}
-      footer={({ status }) => <Footer status={status} />}
-      signedOut={({ gate }) => (
-        <>
-          <TopBar />
-          <main className="flex-1">
+    <TourProvider tours={TOURS}>
+      <BrowserRouter>
+        <AppShell
+          theme="dark"
+          gateOptions={{ welcome: t("ui.app.welcome") }}
+          classNames={{ root: "bg-stone-50 dark:bg-zinc-950 text-stone-900 dark:text-zinc-100 transition-colors" }}
+          footer={({ status }) => <Footer status={status} />}
+          signedOut={({ gate }) => <SignedOut gate={gate} />}
+        >
+          {() => (
+            <Routes>
+              <Route element={<Layout />}>
+                <Route index element={<CatalogPage />} />
+                <Route path="designs" element={<DesignsPage />} />
+                <Route path="bench" element={<BenchPage />} />
+                <Route path="wallet" element={<WalletPage />} />
+                <Route path="profile" element={<ProfilePage />} />
+                <Route path="help" element={<HelpIndex />} />
+                <Route path="help/:page" element={<HowToPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Route>
+            </Routes>
+          )}
+        </AppShell>
+      </BrowserRouter>
+    </TourProvider>
+  );
+}
+
+function SignedOut({ gate }: { gate: ReactNode }) {
+  useTour("signin");
+  const { pathname } = useLocation();
+  const help = pathname === "/help" || pathname.startsWith("/help/");
+  return (
+    <>
+      <TopBar />
+      <main className="flex-1">
+        {help ? (
+          <Routes>
+            <Route path="help" element={<HelpIndex />} />
+            <Route path="help/:page" element={<HowToPage />} />
+          </Routes>
+        ) : (
+          <>
             <Hero />
             <div className="pb-16">{gate}</div>
-          </main>
-        </>
-      )}
-    >
-      {() => (
-        <BrowserRouter>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route index element={<CatalogPage />} />
-              <Route path="designs" element={<DesignsPage />} />
-              <Route path="bench" element={<BenchPage />} />
-              <Route
-                path="wallet"
-                element={
-                  <div className="max-w-[90rem] mx-auto px-4 py-6">
-                    <Wallet />
-                  </div>
-                }
-              />
-              <Route path="profile" element={<ProfilePage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Route>
-          </Routes>
-        </BrowserRouter>
-      )}
-    </AppShell>
+          </>
+        )}
+      </main>
+    </>
   );
 }
 
