@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ReactNode } from "react";
-import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, Outlet, Link, useLocation } from "react-router-dom";
 import type { ServiceStatus } from "@tollbooth-dpyc/web";
 import { AppShell, LanguageChooser, TourProvider, Tx, useTour } from "@tollbooth-dpyc/web/react";
 import { useT, WORDS } from "./i18n";
@@ -7,6 +7,7 @@ import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import CatalogPage from "./components/CatalogPage";
 import HowToPage, { HelpIndex } from "./components/HowTo";
+import { isHelpPath } from "./lib/guides";
 import { TOURS } from "./lib/tour/copy";
 
 // Each page past the catalog is its own chunk, fetched the first time it opens.
@@ -49,9 +50,10 @@ export default function App() {
 }
 
 function SignedOut({ gate }: { gate: ReactNode }) {
-  useTour("signin");
   const { pathname } = useLocation();
-  const help = pathname === "/help" || pathname.startsWith("/help/");
+  const help = isHelpPath(pathname);
+  // The sign-in tour belongs on the gate, not on a How-To a guest is reading.
+  useTour("signin", { ready: !help });
   return (
     <>
       <TopBar />
@@ -87,11 +89,17 @@ function Layout() {
 }
 
 function TopBar() {
+  const t = useT();
+  const link = "text-sm text-stone-500 transition-colors hover:text-stone-800 dark:text-zinc-400 dark:hover:text-zinc-200";
   return (
     <header className="border-b border-stone-200 dark:border-zinc-800 px-4 py-3 flex items-center gap-2">
       <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
       <span className="font-semibold tracking-wide">Roastify</span>
       <span className="text-sm text-stone-400 dark:text-zinc-500">Design Bench</span>
+      <nav className="ml-auto flex items-center gap-4">
+        <a href="/welcome/" className={link}>{t("views.hero.history")}</a>
+        <Link to="/help" className={link}>{t("ui.nav.guides")}</Link>
+      </nav>
     </header>
   );
 }

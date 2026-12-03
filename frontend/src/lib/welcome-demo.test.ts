@@ -32,4 +32,8 @@ describe("the welcome label demo", () => {
     assert.match(html, /Every save is a commit\. You can always see what changed\./);
     assert.doesNotMatch(html, /fetch\(|list_design_versions|generate_artwork|roastify_/);
   });
+  it("offers the How-To guides to a guest, without a sign-in", () => {
+    assert.match(html, /href="\/help"/);
+    assert.doesNotMatch(html, /tb-npub-field|Sign in to Roastify/);
+  });
 });

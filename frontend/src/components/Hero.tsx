@@ -6,6 +6,7 @@
 
 import { Coffee, Layers, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { Tx, useTour } from "@tollbooth-dpyc/web/react";
 import { useT, WORDS } from "../i18n";
 import { tour } from "../lib/tour/targets";
@@ -81,6 +82,15 @@ export default function Hero() {
             title={t("views.hero.artwork.title")}
             body={t("views.hero.artwork.body")}
           />
+        </div>
+
+        <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <Link to="/help" className="font-medium text-amber-700 underline-offset-2 hover:underline dark:text-amber-400">
+            {t("ui.nav.guides")}
+          </Link>
+          <a href="/welcome/#history" className="text-stone-600 underline-offset-2 hover:underline dark:text-zinc-400">
+            {t("views.hero.history")}
+          </a>
         </div>
 
         <p className="mt-8 text-xs text-stone-400 dark:text-zinc-500">

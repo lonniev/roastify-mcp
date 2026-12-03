@@ -27,6 +27,11 @@ export function pageFromHelpPath(pathname: string): GuidedPage | null {
   return m && isGuided(m[1]) ? m[1] : null;
 }
 
+/** The How-To index and each page's guide — readable signed out, no key required. */
+export function isHelpPath(pathname: string): boolean {
+  return pathname === "/help" || pathname.startsWith("/help/");
+}
+
 const EMOJI: Record<GuidedPage, string> = {
   catalog: "☕",
   designs: "📦",

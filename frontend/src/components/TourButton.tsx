@@ -1,15 +1,18 @@
 // "Show me on the page": replay this page's tour and go there.
 
 import { useNavigate } from "react-router-dom";
-import { useTourReplay } from "@tollbooth-dpyc/web/react";
+import { useAppShell, useTourReplay } from "@tollbooth-dpyc/web/react";
 import type { GuidedPage } from "../lib/guides";
 import { useT } from "../i18n";
 
 export default function TourButton({ page }: { page: GuidedPage }) {
+  const { session } = useAppShell();
   const replay = useTourReplay();
   const navigate = useNavigate();
   const t = useT();
   const href = page === "catalog" ? "/" : `/${page}`;
+  // The tour walks the signed-in page; a guest reads the guide instead.
+  if (!session.signedIn) return null;
   return (
     <button
       type="button"
