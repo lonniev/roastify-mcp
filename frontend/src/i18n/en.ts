@@ -11,7 +11,7 @@
 
 export const en = {
   // ─── ui: the frame, the top bar and the footer ───
-  "ui.app.welcome": "Your coffee line, and every word printed on it. Catalog, designs and artwork stay with your key.",
+  "ui.app.welcome": "Your coffee portfolio, and every word printed on it. Catalog, designs and artwork stay with your key.",
   "ui.app.loading": "Loading…",
   "ui.app.monetized": "Monetized with <dpyc>Tollbooth DPYC™</dpyc> · Apache-2.0 · Patent Pending (US Prov. 64/045,999)",
   "ui.nav.catalog": "Catalog",
@@ -22,7 +22,7 @@ export const en = {
 
   // ─── views: the landing hero, for visitors not signed in ───
   "views.hero.tagline": "Coffee packaging, curated",
-  "views.hero.title": "Your coffee line, and every word printed on it.",
+  "views.hero.title": "Your coffee portfolio, and every word printed on it.",
   "views.hero.lede": "Browse the Roastify catalog, open your saved designs, and generate new packaging artwork from a template you already made — through <mcp>Roastify MCP</mcp>.",
   "views.hero.key": "Bring your own Roastify key. Sign in with a Nostr key — your catalog, your designs, and your artwork stay with your npub, not a login.",
   "views.hero.catalog.title": "The catalog",
@@ -32,7 +32,6 @@ export const en = {
   "views.hero.artwork.title": "New artwork",
   "views.hero.artwork.body": "Change the words on a template and get print-ready artwork back.",
   "views.hero.powered": "Powered by <dpyc>Tollbooth DPYC™</dpyc> — operator-controlled dynamic pricing at the MCP layer.",
-  "views.hero.history": "What history preserves",
 
   // ─── views: Catalog ───
   "views.catalog.title": "Catalog",
@@ -105,7 +104,7 @@ export const en = {
   "views.profile.theme.system": "System",
   "views.profile.theme.systemHint": "Match OS",
   "views.profile.build": "Roastify and Tollbooth-DPYC<tm>™</tm> ship as open source under the Apache License 2.0 — anyone can read the code, fork it, run their own operator. The <i>services</i> on top are private commerce: each operator sets their own tolls; patrons pre-fund a Lightning balance and pay per call. The protocol is shared; the businesses on it are not.",
-  "ui.nav.guides": "Guides",
+  "ui.nav.guides": "Guide",
   "ui.nav.help": "How to use this page",
   "ui.tour.showMe": "Show me",
   "ui.tour.walkMe": "Walk me through this page",
@@ -132,7 +131,7 @@ export const en = {
   "lib.tour.guide.title": "How-To",
   "lib.tour.guide.says": "Open the guide for this page — what it is, how to use it, and how an agent does the same work.",
   "lib.tour.welcome.title.title": "Roastify Design Bench",
-  "lib.tour.welcome.title.says": "Your coffee line, and every word printed on it.",
+  "lib.tour.welcome.title.says": "Your coffee portfolio, and every word printed on it.",
   "lib.tour.welcome.lede.title": "Your key",
   "lib.tour.welcome.lede.says": "Sign in with a Nostr key. Your catalog and designs stay with your npub.",
   "lib.tour.welcome.features.title": "What you can do",
@@ -172,8 +171,8 @@ export const en = {
   "views.howTo.title": "{{page}} — How to",
   "views.howTo.open": "Open {{page}}",
   "views.howTo.goTo": "Go to {{page}}",
-  "views.howTo.guides": "Guides",
-  "views.howTo.allGuides": "All guides",
+  "views.howTo.guides": "Guide",
+  "views.howTo.allGuides": "Guide",
   "views.howTo.using": "Using the page",
   "views.howTo.usingIntro": "Controls, grouped by what they do.",
   "views.howTo.fromAgent": "From an agent",
@@ -182,8 +181,12 @@ export const en = {
   "views.howTo.theAgent": "The agent",
   "views.howTo.share": "The web app and the agent share the same tools.",
   "views.howTo.connecting": "Point an MCP client at https://roastify-mcp.fastmcp.app/mcp, then sign in with your npub.",
-  "views.howTo.indexTitle": "Guides",
-  "views.howTo.indexLede": "How each page works, and how an agent does the same work.",
+  "views.howTo.indexTitle": "Guide",
+  "views.howTo.indexLede": "How Roastify runs a coffee portfolio — and how to use each page.",
+  "views.howTo.details": "The pages",
+  "views.howTo.historyLede": "The roast scale moved from Medium to Dark. Everything else stayed put. Every save is a commit, so you can always see what changed.",
+  "views.howTo.historyTitle": "Two versions of one Colombia label",
+  "views.howTo.intro": "The catalog, the designs, and every word printed on a box. Change the words, get new artwork, and keep a history of what you shipped.",
   "howto.catalog.claim": "The catalog is every coffee and box your plan can use.",
   "howto.catalog.p1": "These are the base SKUs in your Roastify account — blends and packaging — not the finished bags you sell.",
   "howto.catalog.p2": "Roast level and decaf come from the catalog. Origin notes live only in Roastify's own app.",

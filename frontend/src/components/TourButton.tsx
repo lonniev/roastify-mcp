@@ -18,7 +18,7 @@ export default function TourButton({ page }: { page: GuidedPage }) {
       type="button"
       title={t("ui.tour.walkMe")}
       onClick={() => { replay(page); navigate(href); }}
-      className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 px-3 py-1.5 text-sm transition-colors hover:bg-stone-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
+      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-stone-300 px-3 py-1.5 text-sm transition-colors hover:bg-stone-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
     >
       🧭 {t("ui.tour.showMe")}
     </button>

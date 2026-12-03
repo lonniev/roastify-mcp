@@ -90,15 +90,13 @@ function Layout() {
 
 function TopBar() {
   const t = useT();
-  const link = "text-sm text-stone-500 transition-colors hover:text-stone-800 dark:text-zinc-400 dark:hover:text-zinc-200";
   return (
-    <header className="border-b border-stone-200 dark:border-zinc-800 px-4 py-3 flex items-center gap-2">
-      <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-      <span className="font-semibold tracking-wide">Roastify</span>
-      <span className="text-sm text-stone-400 dark:text-zinc-500">Design Bench</span>
-      <nav className="ml-auto flex items-center gap-4">
-        <a href="/welcome/" className={link}>{t("views.hero.history")}</a>
-        <Link to="/help" className={link}>{t("ui.nav.guides")}</Link>
+    <header className="flex items-center gap-2 border-b border-stone-200 px-4 py-3 dark:border-zinc-800">
+      <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-amber-500" />
+      <span className="whitespace-nowrap font-semibold tracking-wide">Roastify</span>
+      <span className="hidden whitespace-nowrap text-sm text-stone-400 sm:inline dark:text-zinc-500">Design Bench</span>
+      <nav className="ml-auto">
+        <Link to="/help" className="whitespace-nowrap text-sm text-stone-500 transition-colors hover:text-stone-800 dark:text-zinc-400 dark:hover:text-zinc-200">{t("ui.nav.guides")}</Link>
       </nav>
     </header>
   );

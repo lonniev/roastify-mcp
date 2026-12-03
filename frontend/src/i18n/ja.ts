@@ -3,7 +3,7 @@
 import type { Translation } from "./en.ts";
 
 const ja: Translation = {
-  "ui.app.welcome": "あなたのコーヒーのラインナップと、そこに印刷されるすべての言葉。カタログもデザインもアートワークも、あなたのキーと一緒に保たれます。",
+  "ui.app.welcome": "あなたのコーヒーのポートフォリオと、そこに印刷されるすべての言葉。カタログもデザインもアートワークも、あなたのキーと一緒に保たれます。",
   "ui.app.loading": "読み込み中…",
   "ui.app.monetized": "<dpyc>Tollbooth DPYC™</dpyc> で収益化 · Apache-2.0 · 特許出願中（US Prov. 64/045,999）",
   "ui.nav.catalog": "カタログ",
@@ -13,7 +13,7 @@ const ja: Translation = {
   "ui.nav.profile": "プロフィールとテーマ",
 
   "views.hero.tagline": "厳選されたコーヒーパッケージ",
-  "views.hero.title": "あなたのコーヒーのラインナップと、そこに印刷されるすべての言葉。",
+  "views.hero.title": "あなたのコーヒーのポートフォリオと、そこに印刷されるすべての言葉。",
   "views.hero.lede": "Roastify のカタログを見て、保存したデザインを開き、すでに作ったテンプレートから新しいパッケージのアートワークを作れます。<mcp>Roastify MCP</mcp> を通じて行います。",
   "views.hero.key": "ご自分の Roastify キーをお使いください。Nostr キーでサインインします。カタログもデザインもアートワークも、ログインではなくあなたの npub と結びつきます。",
   "views.hero.catalog.title": "カタログ",
@@ -23,7 +23,6 @@ const ja: Translation = {
   "views.hero.artwork.title": "新しいアートワーク",
   "views.hero.artwork.body": "テンプレートの言葉を変えると、印刷できるアートワークが返ってきます。",
   "views.hero.powered": "<dpyc>Tollbooth DPYC™</dpyc> で動いています。MCP の層で、オペレーターが決める動的な価格設定です。",
-  "views.hero.history": "履歴が残すもの",
 
   "views.catalog.title": "カタログ",
   "views.catalog.updated": "{{when}}に更新",
@@ -115,7 +114,7 @@ const ja: Translation = {
   "lib.tour.guide.title": "使い方",
   "lib.tour.guide.says": "このページのガイドを開きます。何であるか、使い方、エージェントが同じ仕事をする方法です。",
   "lib.tour.welcome.title.title": "Roastify Design Bench",
-  "lib.tour.welcome.title.says": "あなたのコーヒーラインと、そこに印刷されるすべての言葉。",
+  "lib.tour.welcome.title.says": "あなたのコーヒーのポートフォリオと、そこに印刷されるすべての言葉。",
   "lib.tour.welcome.lede.title": "あなたの鍵",
   "lib.tour.welcome.lede.says": "Nostr の鍵でサインインします。カタログとデザインは npub とともに残ります。",
   "lib.tour.welcome.features.title": "できること",
@@ -156,7 +155,7 @@ const ja: Translation = {
   "views.howTo.open": "{{page}} を開く",
   "views.howTo.goTo": "{{page}} へ",
   "views.howTo.guides": "ガイド",
-  "views.howTo.allGuides": "すべてのガイド",
+  "views.howTo.allGuides": "ガイド",
   "views.howTo.using": "ページの使い方",
   "views.howTo.usingIntro": "コントロールを、役割ごとにまとめました。",
   "views.howTo.fromAgent": "エージェントから",
@@ -166,7 +165,11 @@ const ja: Translation = {
   "views.howTo.share": "ウェブアプリとエージェントは同じツールを使います。",
   "views.howTo.connecting": "MCP クライアントを https://roastify-mcp.fastmcp.app/mcp に向け、npub でサインインします。",
   "views.howTo.indexTitle": "ガイド",
-  "views.howTo.indexLede": "各ページの使い方と、エージェントが同じ仕事をする方法。",
+  "views.howTo.indexLede": "Roastify がコーヒーのポートフォリオをどう扱うか、そして各ページの使い方。",
+  "views.howTo.details": "各ページ",
+  "views.howTo.historyLede": "焙煎度のスケールが Medium から Dark に変わりました。ほかはそのままです。保存のたびに commit されるので、何が変わったかいつでも見られます。",
+  "views.howTo.historyTitle": "ひとつの Colombia ラベル、二つの版",
+  "views.howTo.intro": "カタログ、デザイン、そして箱に印刷されるすべての言葉。言葉を変えて新しいアートワークを得て、出荷したものの履歴を残します。",
   "howto.catalog.claim": "カタログは、プランで使えるすべてのコーヒーと箱です。",
   "howto.catalog.p1": "Roastify アカウントの基本 SKU — ブレンドとパッケージであり、売る完成袋ではありません。",
   "howto.catalog.p2": "焙煎度とデカフェはカタログにあります。産地のメモは Roastify 本体のアプリにだけあります。",

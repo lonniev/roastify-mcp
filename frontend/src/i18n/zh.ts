@@ -3,7 +3,7 @@
 import type { Translation } from "./en.ts";
 
 const zh: Translation = {
-  "ui.app.welcome": "你的咖啡产品线，以及印在上面的每一个字。目录、设计和图稿都跟着你的密钥走。",
+  "ui.app.welcome": "你的咖啡产品组合，以及印在上面的每一个字。目录、设计和图稿都跟着你的密钥走。",
   "ui.app.loading": "加载中…",
   "ui.app.monetized": "由 <dpyc>Tollbooth DPYC™</dpyc> 变现 · Apache-2.0 · 专利申请中（US Prov. 64/045,999）",
   "ui.nav.catalog": "目录",
@@ -13,7 +13,7 @@ const zh: Translation = {
   "ui.nav.profile": "个人资料与主题",
 
   "views.hero.tagline": "精选咖啡包装",
-  "views.hero.title": "你的咖啡产品线，以及印在上面的每一个字。",
+  "views.hero.title": "你的咖啡产品组合，以及印在上面的每一个字。",
   "views.hero.lede": "浏览 Roastify 目录，打开你保存的设计，并用你已做好的模板生成新的包装图稿 —— 通过 <mcp>Roastify MCP</mcp>。",
   "views.hero.key": "使用你自己的 Roastify 密钥。用 Nostr 密钥登录 —— 你的目录、设计和图稿都跟着你的 npub，而不是一个账号密码。",
   "views.hero.catalog.title": "目录",
@@ -23,7 +23,6 @@ const zh: Translation = {
   "views.hero.artwork.title": "新图稿",
   "views.hero.artwork.body": "改动模板上的文字，拿回可直接印刷的图稿。",
   "views.hero.powered": "由 <dpyc>Tollbooth DPYC™</dpyc> 驱动 —— 在 MCP 层由运营者设定的动态定价。",
-  "views.hero.history": "历史保留了什么",
 
   "views.catalog.title": "目录",
   "views.catalog.updated": "更新于{{when}}",
@@ -115,7 +114,7 @@ const zh: Translation = {
   "lib.tour.guide.title": "用法",
   "lib.tour.guide.says": "打开本页指南：它是什么、怎么用，以及智能体如何做同样的事。",
   "lib.tour.welcome.title.title": "Roastify Design Bench",
-  "lib.tour.welcome.title.says": "你的咖啡产品线，以及印在上面的每一句话。",
+  "lib.tour.welcome.title.says": "你的咖啡产品组合，以及印在上面的每一句话。",
   "lib.tour.welcome.lede.title": "你的密钥",
   "lib.tour.welcome.lede.says": "用 Nostr 密钥登录。目录和设计都跟着你的 npub。",
   "lib.tour.welcome.features.title": "你可以做什么",
@@ -156,7 +155,7 @@ const zh: Translation = {
   "views.howTo.open": "打开{{page}}",
   "views.howTo.goTo": "前往{{page}}",
   "views.howTo.guides": "指南",
-  "views.howTo.allGuides": "全部指南",
+  "views.howTo.allGuides": "指南",
   "views.howTo.using": "使用本页",
   "views.howTo.usingIntro": "控件按它们做的事分组。",
   "views.howTo.fromAgent": "通过智能体",
@@ -166,7 +165,11 @@ const zh: Translation = {
   "views.howTo.share": "网页应用和智能体使用同一套工具。",
   "views.howTo.connecting": "把 MCP 客户端指向 https://roastify-mcp.fastmcp.app/mcp，然后用 npub 登录。",
   "views.howTo.indexTitle": "指南",
-  "views.howTo.indexLede": "每一页怎么用，以及智能体如何做同样的事。",
+  "views.howTo.indexLede": "Roastify 如何管理一套咖啡产品组合，以及每一页怎么用。",
+  "views.howTo.details": "各页面",
+  "views.howTo.historyLede": "烘焙标尺从 Medium 改到了 Dark。其余部分没动。每次保存都是一次提交，所以你随时能看出改了什么。",
+  "views.howTo.historyTitle": "同一款 Colombia 标签的两个版本",
+  "views.howTo.intro": "目录、设计，以及印在盒子上的每一句话。改文字、拿到新图稿，并保留你已出货内容的历史。",
   "howto.catalog.claim": "目录是你的套餐能用的每一种咖啡和包装。",
   "howto.catalog.p1": "这些是你 Roastify 账户里的基础 SKU——拼配和包装，不是你出售的成品袋。",
   "howto.catalog.p2": "烘焙度和是否低因来自目录。产地说明只在 Roastify 自己的应用里。",

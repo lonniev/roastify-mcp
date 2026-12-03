@@ -41,11 +41,11 @@ export default function Hero() {
           </div>
         </div>
 
-        <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl" {...tour("welcome.title")}>
+        <h1 className="max-w-[20rem] text-3xl font-semibold leading-tight tracking-tight text-pretty sm:max-w-[36rem] sm:text-4xl" {...tour("welcome.title")}>
           {t("views.hero.title")}
         </h1>
         <div {...tour("welcome.lede")}>
-        <p className="mt-4 text-base leading-relaxed text-stone-600 dark:text-zinc-400">
+        <p className="mt-4 max-w-[40rem] text-base leading-relaxed text-pretty text-stone-600 dark:text-zinc-400">
           <Tx
             ns={WORDS}
             k="views.hero.lede"
@@ -61,12 +61,12 @@ export default function Hero() {
             }}
           />
         </p>
-        <p className="mt-3 text-base leading-relaxed text-stone-600 dark:text-zinc-400">
+        <p className="mt-3 max-w-[40rem] text-base leading-relaxed text-pretty text-stone-600 dark:text-zinc-400">
           {t("views.hero.key")}
         </p>
         </div>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-3" {...tour("welcome.features")}>
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" {...tour("welcome.features")}>
           <Feature
             icon={<Coffee className="h-5 w-5" />}
             title={t("views.hero.catalog.title")}
@@ -84,13 +84,10 @@ export default function Hero() {
           />
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          <Link to="/help" className="font-medium text-amber-700 underline-offset-2 hover:underline dark:text-amber-400">
+        <div className="mt-8">
+          <Link to="/help" className="inline-block whitespace-nowrap font-medium text-amber-700 underline-offset-2 hover:underline dark:text-amber-400">
             {t("ui.nav.guides")}
           </Link>
-          <a href="/welcome/#history" className="text-stone-600 underline-offset-2 hover:underline dark:text-zinc-400">
-            {t("views.hero.history")}
-          </a>
         </div>
 
         <p className="mt-8 text-xs text-stone-400 dark:text-zinc-500">
