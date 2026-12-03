@@ -1,18 +1,19 @@
-// A guest can read the How-To guides and the welcome label demo without
-// first signing in. The working pages (catalog, designs, bench, wallet)
-// stay behind the gate; the tours that walk those pages stay there too.
+// A guest can read the Guide — intro, the Colombia history demo, and the
+// How-To details — without first signing in. The working pages stay behind
+// the gate. The signed-out chrome offers one "Guide" link, and no "What
+// history preserves" navbar entry.
 
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { isHelpPath } from "./guides.ts";
+import { guidePath, isHelpPath } from "./guides.ts";
 
 const SRC = new URL("..", import.meta.url).pathname;
 const read = (...bits: string[]) => readFileSync(join(SRC, ...bits), "utf8");
 
 describe("isHelpPath", () => {
-  it("is the How-To index and each guide, and nothing else", () => {
+  it("is the Guide and its older /help/:page deep links, and nothing else", () => {
     assert.equal(isHelpPath("/help"), true);
     assert.equal(isHelpPath("/help/catalog"), true);
     assert.equal(isHelpPath("/help/wallet"), true);
@@ -26,15 +27,14 @@ describe("isHelpPath", () => {
   });
 });
 
-describe("the signed-out shell offers the guides without a session", () => {
+describe("the signed-out shell offers the Guide without a session", () => {
   const app = read("App.tsx");
   const hero = read("components", "Hero.tsx");
+  const howTo = read("components", "HowTo.tsx");
   const tourBtn = read("components", "TourButton.tsx");
   const welcome = readFileSync(join(SRC, "..", "public", "welcome", "index.html"), "utf8");
 
-  it("renders the How-To routes in SignedOut, not only behind the gate", () => {
-    // The signed-in Routes also list /help; a guest never reaches those, so
-    // SignedOut must serve the same pages or a direct URL 404s for a stranger.
+  it("renders the Guide in SignedOut, not only behind the gate", () => {
     const signedOut = app.slice(app.indexOf("function SignedOut"), app.indexOf("function Layout"));
     assert.match(signedOut, /isHelpPath\(pathname\)/);
     assert.match(signedOut, /<HelpIndex/);
@@ -42,18 +42,30 @@ describe("the signed-out shell offers the guides without a session", () => {
     assert.doesNotMatch(signedOut, /CatalogPage|DesignsPage|BenchPage|WalletPage|ProfilePage/);
   });
 
-  it("the signed-out top bar and Hero link to /help and /welcome/", () => {
-    const topBar = app.slice(app.indexOf("function TopBar"), app.indexOf("function Footer") > 0 ? app.indexOf("const languageLook") : app.length);
+  it("the signed-out top bar and Hero have one Guide link, and no history navbar link", () => {
+    const topBar = app.slice(app.indexOf("function TopBar"), app.indexOf("const languageLook"));
     assert.match(topBar, /to="\/help"/);
-    assert.match(topBar, /href="\/welcome\/"/);
+    assert.doesNotMatch(topBar, /\/welcome/);
+    assert.doesNotMatch(topBar, /views\.hero\.history/);
     assert.match(hero, /to="\/help"/);
-    assert.match(hero, /href="\/welcome\/#history"/);
+    assert.doesNotMatch(hero, /\/welcome/);
+    assert.doesNotMatch(hero, /views\.hero\.history/);
     assert.match(topBar, /ui\.nav\.guides/);
     assert.match(hero, /ui\.nav\.guides/);
-    assert.match(hero, /views\.hero\.history/);
   });
 
-  it("the sign-in tour stays on the gate, not on a guide a guest is reading", () => {
+  it("the Guide page itself has the intro, the Colombia demo, and each page's details", () => {
+    assert.match(howTo, /views\.howTo\.intro/);
+    assert.match(howTo, /id="history"/);
+    assert.match(howTo, /<LabelDemo/);
+    assert.match(howTo, /GUIDED\.map\(\(p\) => <HowTo key=\{p\} page=\{p\} \/>\)/);
+    assert.match(howTo, /<section id=\{page\}/);
+    assert.match(howTo, /to=\{`\/help#\$\{page\}`\}/);
+    assert.equal(guidePath("catalog"), "/help#catalog");
+    assert.equal(guidePath("wallet"), "/help#wallet");
+  });
+
+  it("the sign-in tour stays on the gate, not on the Guide a guest is reading", () => {
     const signedOut = app.slice(app.indexOf("function SignedOut"), app.indexOf("function Layout"));
     assert.match(signedOut, /useTour\("signin", \{ ready: !help \}\)/);
   });
@@ -63,8 +75,11 @@ describe("the signed-out shell offers the guides without a session", () => {
     assert.match(tourBtn, /if \(!session\.signedIn\) return null;/);
   });
 
-  it("the static welcome page also points at the guides", () => {
+  it("inbound /welcome/#history is sent to the Guide demo, and /welcome/ itself still exists", () => {
+    assert.match(welcome, /location\.hash === "#history"/);
+    assert.match(welcome, /hashchange/);
+    assert.match(welcome, /\/help#history/);
     assert.match(welcome, /href="\/help"/);
-    assert.match(welcome, /COLOMBIA/);
+    assert.doesNotMatch(welcome, /tb-npub-field|Sign in to Roastify/);
   });
 });

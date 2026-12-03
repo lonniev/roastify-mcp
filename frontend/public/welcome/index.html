@@ -1,21 +1,30 @@
 <!doctype html>
 <meta charset="utf-8">
+<script>
+  // The Colombia demo now lives on the Guide. Inbound #history still arrives here,
+  // including when the hash is applied to an already-loaded /welcome/ page.
+  function sendHistory() {
+    if (location.hash === "#history") location.replace("/help#history");
+  }
+  sendHistory();
+  addEventListener("hashchange", sendHistory);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roastify Design Bench — manage a whole coffee line at once</title>
-<meta name="description" content="Version your coffee-box designs in git, edit a whole line of SKUs in one AI pass, and sync straight to Shopify — through Roastify MCP.">
+<title>Roastify Design Bench — manage a coffee portfolio at once</title>
+<meta name="description" content="Version your coffee-box designs in git, edit SKUs across the portfolio in one AI pass, and sync straight to Shopify — through Roastify MCP.">
 <!-- Open Graph / Twitter card — so a shared link renders the courier screenshot. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roastify Design Bench">
 <meta property="og:url" content="https://roastify.tollbooth-dpyc.com/welcome">
-<meta property="og:title" content="Roastify Design Bench — manage a whole coffee line at once">
-<meta property="og:description" content="Version your coffee-box designs in git, edit a whole line of SKUs in one AI pass, and sync straight to Shopify — through Roastify MCP.">
+<meta property="og:title" content="Roastify Design Bench — manage a coffee portfolio at once">
+<meta property="og:description" content="Version your coffee-box designs in git, edit SKUs across the portfolio in one AI pass, and sync straight to Shopify — through Roastify MCP.">
 <meta property="og:image" content="https://roastify.tollbooth-dpyc.com/welcome/courier-hero.jpg">
 <meta property="og:image:width" content="2000">
 <meta property="og:image:height" content="1327">
 <meta property="og:image:alt" content="The Design Courier running on Roastify: a git version picker, the design library, and the courier panel over the live product list.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Roastify Design Bench — manage a whole coffee line at once">
-<meta name="twitter:description" content="Version your coffee-box designs in git, edit a whole line of SKUs in one AI pass, and sync straight to Shopify.">
+<meta name="twitter:title" content="Roastify Design Bench — manage a coffee portfolio at once">
+<meta name="twitter:description" content="Version your coffee-box designs in git, edit SKUs across the portfolio in one AI pass, and sync straight to Shopify.">
 <meta name="twitter:image" content="https://roastify.tollbooth-dpyc.com/welcome/courier-hero.jpg">
 <style>
   :root{
@@ -49,11 +58,11 @@
   .brandmark{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px}
   .dot{width:11px;height:11px;border-radius:999px;background:var(--kraft);box-shadow:0 0 0 4px color-mix(in srgb,var(--kraft) 22%,transparent)}
   .brandmark b{font-weight:700}.brandmark span{color:var(--ink3)}
-  .headline{font-size:clamp(27px,4.8vw,42px);max-width:16ch}
+  .headline{font-size:clamp(26px,4.2vw,40px);max-width:18em;text-wrap:balance;hyphens:manual;word-break:normal}
   .subhead{margin:16px 0 0;font-size:clamp(15px,2vw,18px);color:var(--ink2);max-width:56ch}
   .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
   .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:9px;
-    padding:12px 20px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+    padding:12px 20px;font-family:ui-monospace,Menlo,monospace;font-size:14px;white-space:nowrap}
   .btn.primary{background:var(--dieline);color:#0b1211}
   .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
   .btn.ghost:hover{border-color:var(--dieline)}
@@ -91,7 +100,7 @@
   .foot{border-top:1.5px dashed var(--rule);padding:24px 0 60px;text-align:center;
     color:var(--ink3);font-size:12.5px}
   .foot a{color:var(--amber)}
-  .kicker{font-size:clamp(19px,2.6vw,24px);font-weight:700;max-width:30ch;letter-spacing:-.01em}
+  .kicker{font-size:clamp(19px,2.6vw,24px);font-weight:700;max-width:22em;letter-spacing:-.01em;text-wrap:balance}
 
   /* Colombia label demo — two versions, roast-scale change highlighted */
   .labels{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin:22px 0 16px}
@@ -123,13 +132,13 @@
       <span class="dot"></span>
       <b>Roastify</b> <span>Design Bench</span>
     </div>
-    <h1 class="headline">Run a whole coffee line without hand-editing one box at a time.</h1>
+    <h1 class="headline">Run a coffee portfolio without editing one box by hand.</h1>
     <p class="subhead">Roastify’s Design Studio lays out beautiful boxes — one at a time, by hand,
       with no history and no undo. The Design Bench adds the three things a growing catalog needs:
       version control, bulk AI editing, and a straight line to Shopify.</p>
     <div class="cta">
       <a class="btn primary" href="/tools/">Get the courier →</a>
-      <a class="btn ghost" href="/help">Guides</a>
+      <a class="btn ghost" href="/help">Guide</a>
       <a class="btn ghost" href="#start">How to get started</a>
     </div>
 
@@ -159,7 +168,7 @@
       <div class="n">02 · bulk</div>
       <b>An AI agent does the tedious pass.</b>
       <p>Ask an agent to fetch a set of designs, change the origin line, nudge the roast scale, and
-        keep the type consistent — across the whole line, in one pass. It edits text, geometry, and
+        keep the type consistent — across the portfolio, in one pass. It edits text, geometry, and
         fills, and commits each one with a real message and a version tag.</p>
     </div>
     <div class="card">
@@ -176,43 +185,7 @@
 <section class="wrap" id="history">
   <p class="eyebrow">what history preserves</p>
   <h2 class="kicker">Two versions of one Colombia label, and the roast scale that changed.</h2>
-  <div class="labels">
-    <figure class="label-card">
-      <figcaption><span class="n">v1</span> Medium · first stash</figcaption>
-      <article class="label-front label-v1">
-        <p class="origin">single origin</p>
-        <h3>COLOMBIA</h3>
-        <hr class="rule">
-        <div class="roast">
-          <span>Roast</span>
-          <div class="roast-scale" aria-label="Roast scale, 2 of 5">
-            <i class="roast-dot on"></i><i class="roast-dot on"></i>
-            <i class="roast-dot"></i><i class="roast-dot"></i><i class="roast-dot"></i>
-          </div>
-          <b class="level">Medium</b>
-        </div>
-      </article>
-    </figure>
-    <span class="label-arrow" aria-hidden="true">→</span>
-    <figure class="label-card">
-      <figcaption><span class="n">v2</span> Dark · nudge the roast scale</figcaption>
-      <article class="label-front label-v2">
-        <p class="origin">single origin</p>
-        <h3>COLOMBIA</h3>
-        <hr class="rule">
-        <div class="roast">
-          <span>Roast</span>
-          <div class="roast-scale" aria-label="Roast scale, 4 of 5">
-            <i class="roast-dot on"></i><i class="roast-dot on"></i>
-            <i class="roast-dot on new"></i><i class="roast-dot on new"></i>
-            <i class="roast-dot"></i>
-          </div>
-          <b class="level">Dark</b>
-        </div>
-      </article>
-    </figure>
-  </div>
-  <p class="note">Every save is a commit. You can always see what changed. The <a href="/help">guides</a> explain each page, and you can read them before signing in.</p>
+  <p class="note" style="margin-top:18px">Every save is a commit. You can always see what changed — Medium to Dark, with everything else still in place. <a href="/help#history">See it in the Guide</a>.</p>
 </section>
 
 <hr class="cut">
@@ -290,7 +263,7 @@
   <h2 class="kicker">Built for anyone who runs more coffee than they can hand-edit.</h2>
   <p class="lede" style="margin-top:8px;max-width:62ch">This isn’t a private tool. If you’re a
     Roastify merchant with more than a handful of products, Roastify MCP is live and open to you:
-    version your designs, edit a whole line of SKUs in one agent pass, and sync it to Shopify — no
+    version your designs, edit SKUs across the portfolio in one agent pass, and sync it to Shopify — no
     code to write, no API to wait for. A preview of how DPYC agents slot into tools that were never
     designed to let them in.</p>
 </section>

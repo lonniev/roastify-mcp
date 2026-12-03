@@ -3,7 +3,7 @@
 import type { Translation } from "./en.ts";
 
 const hi: Translation = {
-  "ui.app.welcome": "आपकी कॉफ़ी की पूरी रेंज, और उस पर छपा हर शब्द। कैटलॉग, डिज़ाइन और आर्टवर्क आपकी कुंजी के साथ रहते हैं।",
+  "ui.app.welcome": "आपका कॉफ़ी पोर्टफोलियो, और उस पर छपा हर शब्द। कैटलॉग, डिज़ाइन और आर्टवर्क आपकी कुंजी के साथ रहते हैं।",
   "ui.app.loading": "लोड हो रहा है…",
   "ui.app.monetized": "<dpyc>Tollbooth DPYC™</dpyc> से मुद्रीकृत · Apache-2.0 · पेटेंट लंबित (US Prov. 64/045,999)",
   "ui.nav.catalog": "कैटलॉग",
@@ -13,7 +13,7 @@ const hi: Translation = {
   "ui.nav.profile": "प्रोफ़ाइल और थीम",
 
   "views.hero.tagline": "चुनी हुई कॉफ़ी पैकेजिंग",
-  "views.hero.title": "आपकी कॉफ़ी की पूरी रेंज, और उस पर छपा हर शब्द।",
+  "views.hero.title": "आपका कॉफ़ी पोर्टफोलियो, और उस पर छपा हर शब्द।",
   "views.hero.lede": "Roastify का कैटलॉग देखें, अपने सहेजे डिज़ाइन खोलें, और अपने बनाए टेम्पलेट से नया पैकेजिंग आर्टवर्क बनाएँ — <mcp>Roastify MCP</mcp> के ज़रिए।",
   "views.hero.key": "अपनी Roastify कुंजी लाएँ। Nostr कुंजी से साइन इन करें — आपका कैटलॉग, आपके डिज़ाइन और आपका आर्टवर्क किसी लॉगिन से नहीं, आपकी npub से जुड़े रहते हैं।",
   "views.hero.catalog.title": "कैटलॉग",
@@ -23,7 +23,6 @@ const hi: Translation = {
   "views.hero.artwork.title": "नया आर्टवर्क",
   "views.hero.artwork.body": "टेम्पलेट के शब्द बदलें और छपने के लिए तैयार आर्टवर्क वापस पाएँ।",
   "views.hero.powered": "<dpyc>Tollbooth DPYC™</dpyc> द्वारा संचालित — MCP स्तर पर ऑपरेटर द्वारा तय की गई डायनामिक कीमतें।",
-  "views.hero.history": "इतिहास क्या सहेजता है",
 
   "views.catalog.title": "कैटलॉग",
   "views.catalog.updated": "{{when}} अपडेट हुआ",
@@ -119,7 +118,7 @@ const hi: Translation = {
   "lib.tour.guide.title": "कैसे",
   "lib.tour.guide.says": "इस पेज की गाइड खोलें — यह क्या है, कैसे इस्तेमाल करें, और एजेंट वही काम कैसे करता है।",
   "lib.tour.welcome.title.title": "Roastify Design Bench",
-  "lib.tour.welcome.title.says": "आपकी कॉफ़ी लाइन, और उस पर छपे हर शब्द।",
+  "lib.tour.welcome.title.says": "आपका कॉफ़ी पोर्टफोलियो, और उस पर छपे हर शब्द।",
   "lib.tour.welcome.lede.title": "आपकी कुंजी",
   "lib.tour.welcome.lede.says": "Nostr कुंजी से साइन इन करें। कैटलॉग और डिज़ाइन आपके npub के साथ रहते हैं।",
   "lib.tour.welcome.features.title": "आप क्या कर सकते हैं",
@@ -160,7 +159,7 @@ const hi: Translation = {
   "views.howTo.open": "{{page}} खोलें",
   "views.howTo.goTo": "{{page}} पर जाएँ",
   "views.howTo.guides": "गाइड",
-  "views.howTo.allGuides": "सभी गाइड",
+  "views.howTo.allGuides": "गाइड",
   "views.howTo.using": "पेज का उपयोग",
   "views.howTo.usingIntro": "नियंत्रण, उनके काम के अनुसार समूहित।",
   "views.howTo.fromAgent": "एजेंट से",
@@ -170,7 +169,11 @@ const hi: Translation = {
   "views.howTo.share": "वेब ऐप और एजेंट एक ही टूल इस्तेमाल करते हैं।",
   "views.howTo.connecting": "MCP क्लाइंट को https://roastify-mcp.fastmcp.app/mcp पर ले जाएँ, फिर अपने npub से साइन इन करें।",
   "views.howTo.indexTitle": "गाइड",
-  "views.howTo.indexLede": "हर पेज कैसे काम करता है, और एजेंट वही काम कैसे करता है।",
+  "views.howTo.indexLede": "Roastify एक कॉफ़ी पोर्टफोलियो कैसे चलाता है, और हर पेज का उपयोग कैसे करें।",
+  "views.howTo.details": "पेज",
+  "views.howTo.historyLede": "रोस्ट स्केल Medium से Dark हो गया। बाकी सब वैसा ही रहा। हर सेव एक commit है, इसलिए आप हमेशा देख सकते हैं क्या बदला।",
+  "views.howTo.historyTitle": "एक Colombia लेबल के दो संस्करण",
+  "views.howTo.intro": "कैटलॉग, डिज़ाइन, और बक्से पर छपा हर शब्द। शब्द बदलें, नई कला पाएँ, और जो आपने भेजा उसका इतिहास रखें।",
   "howto.catalog.claim": "कैटलॉग वह हर कॉफ़ी और बक्सा है जिसे आपका प्लान इस्तेमाल कर सकता है।",
   "howto.catalog.p1": "ये आपके Roastify खाते के आधार SKU हैं — ब्लेंड और पैकेजिंग — वे तैयार थैलियाँ नहीं जो आप बेचते हैं।",
   "howto.catalog.p2": "रोस्ट स्तर और डिकैफ़ कैटलॉग से आते हैं। उत्पत्ति के नोट केवल Roastify के अपने ऐप में हैं।",

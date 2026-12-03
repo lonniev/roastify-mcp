@@ -12,7 +12,7 @@ What a merchant gets:
 - **A design library they own.** Designs are kept, with their history, in a GitHub repository in the merchant's own name.
 - **No login.** They sign in with a Nostr key and bring their own Roastify key, which arrives by encrypted message and is stored encrypted.
 
-A good one-line pitch: *"Your coffee line, and every word printed on it: new packaging artwork from the templates you already made."*
+A good one-line pitch: *"Your coffee portfolio, and every word printed on it: new packaging artwork from the templates you already made."*
 
 ## For agents
 

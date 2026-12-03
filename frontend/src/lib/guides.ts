@@ -19,7 +19,7 @@ export function guidedFromPath(pathname: string): GuidedPage | null {
 }
 
 export function guidePath(page: GuidedPage): string {
-  return `/help/${page}`;
+  return `/help#${page}`;
 }
 
 export function pageFromHelpPath(pathname: string): GuidedPage | null {
