@@ -32,6 +32,7 @@ export const en = {
   "views.hero.artwork.title": "New artwork",
   "views.hero.artwork.body": "Change the words on a template and get print-ready artwork back.",
   "views.hero.powered": "Powered by <dpyc>Tollbooth DPYC™</dpyc> — operator-controlled dynamic pricing at the MCP layer.",
+  "views.hero.history": "What history preserves",
 
   // ─── views: Catalog ───
   "views.catalog.title": "Catalog",

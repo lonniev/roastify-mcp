@@ -23,6 +23,7 @@ const ja: Translation = {
   "views.hero.artwork.title": "新しいアートワーク",
   "views.hero.artwork.body": "テンプレートの言葉を変えると、印刷できるアートワークが返ってきます。",
   "views.hero.powered": "<dpyc>Tollbooth DPYC™</dpyc> で動いています。MCP の層で、オペレーターが決める動的な価格設定です。",
+  "views.hero.history": "履歴が残すもの",
 
   "views.catalog.title": "カタログ",
   "views.catalog.updated": "{{when}}に更新",

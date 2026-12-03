@@ -23,6 +23,7 @@ const hi: Translation = {
   "views.hero.artwork.title": "नया आर्टवर्क",
   "views.hero.artwork.body": "टेम्पलेट के शब्द बदलें और छपने के लिए तैयार आर्टवर्क वापस पाएँ।",
   "views.hero.powered": "<dpyc>Tollbooth DPYC™</dpyc> द्वारा संचालित — MCP स्तर पर ऑपरेटर द्वारा तय की गई डायनामिक कीमतें।",
+  "views.hero.history": "इतिहास क्या सहेजता है",
 
   "views.catalog.title": "कैटलॉग",
   "views.catalog.updated": "{{when}} अपडेट हुआ",

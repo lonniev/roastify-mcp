@@ -23,6 +23,7 @@ const es: Translation = {
   "views.hero.artwork.title": "Nuevas ilustraciones",
   "views.hero.artwork.body": "Cambia las palabras de una plantilla y recibe una ilustración lista para imprimir.",
   "views.hero.powered": "Funciona con <dpyc>Tollbooth DPYC™</dpyc> — precios dinámicos que fija el operador, en la capa MCP.",
+  "views.hero.history": "Lo que la historia conserva",
 
   "views.catalog.title": "Catálogo",
   "views.catalog.updated": "Actualizado {{when}}",

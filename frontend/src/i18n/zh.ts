@@ -23,6 +23,7 @@ const zh: Translation = {
   "views.hero.artwork.title": "新图稿",
   "views.hero.artwork.body": "改动模板上的文字，拿回可直接印刷的图稿。",
   "views.hero.powered": "由 <dpyc>Tollbooth DPYC™</dpyc> 驱动 —— 在 MCP 层由运营者设定的动态定价。",
+  "views.hero.history": "历史保留了什么",
 
   "views.catalog.title": "目录",
   "views.catalog.updated": "更新于{{when}}",
