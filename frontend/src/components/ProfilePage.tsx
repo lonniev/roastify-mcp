@@ -3,9 +3,10 @@
 
 import type { ReactNode } from "react";
 import { translate, type Theme } from "@tollbooth-dpyc/web";
-import { AccountPage, LanguageChooser, PatronCredentialsPanel, Tx, useAppShell } from "@tollbooth-dpyc/web/react";
+import { AccountPage, LanguageChooser, PatronCredentialsPanel, Tx, useAppShell, useTour, useTourSwitch } from "@tollbooth-dpyc/web/react";
 import { useT, WORDS, type Translate } from "../i18n";
 import { accountLook, buildInfoLook, keyPanelLook, timezonePickerLook, usageLook } from "../lib/look";
+import { tour } from "../lib/tour/targets";
 
 const themeLook = {
   root: "grid grid-cols-3 gap-2",
@@ -16,6 +17,7 @@ const themeLook = {
 export default function ProfilePage() {
   const { session, status } = useAppShell();
   const t = useT();
+  useTour("account");
   return (
     <AccountPage
       npub={session.npub}
@@ -23,12 +25,16 @@ export default function ProfilePage() {
       classNames={accountLook}
       panels={{
         you: (
-          <section className={accountLook.section}>
+          <>
+          <section className={accountLook.section} {...tour("account.language")}>
             <h2 className={accountLook.sectionHeading}>{t("views.profile.language.heading")}</h2>
             <LanguageChooser classNames={themeLook} />
           </section>
+          <TutorialSwitch />
+          </>
         ),
         site: (
+          <div {...tour("account.key")}>
           <PatronCredentialsPanel
             npub={session.npub}
             heading={t("views.profile.account.heading")}
@@ -41,6 +47,7 @@ export default function ProfilePage() {
             }}
             classNames={keyPanelLook}
           />
+          </div>
         ),
       }}
       usage={{ classNames: usageLook }}
@@ -74,6 +81,31 @@ export default function ProfilePage() {
         classNames: buildInfoLook,
       }}
     />
+  );
+}
+
+
+function TutorialSwitch() {
+  const tutorial = useTourSwitch();
+  const t = useT();
+  return (
+    <section className={accountLook.section} {...tour("account.tutorial")}>
+      <h2 className={accountLook.sectionHeading}>{t("views.profile.tutorial")}</h2>
+      <label className="flex min-h-11 items-center gap-3">
+        <input
+          type="checkbox"
+          checked={tutorial.on}
+          onChange={(e) => tutorial.setOn(e.target.checked)}
+          className="h-5 w-5 accent-amber-500"
+        />
+        <span className="text-sm">
+          {t("views.profile.tutorial")}
+          <span className="block text-xs leading-snug text-stone-400 dark:text-zinc-500">
+            {t("views.profile.tutorialNote")}
+          </span>
+        </span>
+      </label>
+    </section>
   );
 }
 

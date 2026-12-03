@@ -6,11 +6,13 @@
 
 import { Coffee, Layers, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
-import { Tx } from "@tollbooth-dpyc/web/react";
+import { Tx, useTour } from "@tollbooth-dpyc/web/react";
 import { useT, WORDS } from "../i18n";
+import { tour } from "../lib/tour/targets";
 
 export default function Hero() {
   const t = useT();
+  useTour("welcome", { ready: true });
   return (
     <section className="relative overflow-hidden border-b border-stone-200 dark:border-zinc-800">
       {/* ambient gradient — pure CSS, decorative only */}
@@ -38,9 +40,10 @@ export default function Hero() {
           </div>
         </div>
 
-        <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+        <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl" {...tour("welcome.title")}>
           {t("views.hero.title")}
         </h1>
+        <div {...tour("welcome.lede")}>
         <p className="mt-4 text-base leading-relaxed text-stone-600 dark:text-zinc-400">
           <Tx
             ns={WORDS}
@@ -60,8 +63,9 @@ export default function Hero() {
         <p className="mt-3 text-base leading-relaxed text-stone-600 dark:text-zinc-400">
           {t("views.hero.key")}
         </p>
+        </div>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-3">
+        <div className="mt-8 grid gap-3 sm:grid-cols-3" {...tour("welcome.features")}>
           <Feature
             icon={<Coffee className="h-5 w-5" />}
             title={t("views.hero.catalog.title")}

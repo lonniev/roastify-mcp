@@ -92,6 +92,28 @@
     color:var(--ink3);font-size:12.5px}
   .foot a{color:var(--amber)}
   .kicker{font-size:clamp(19px,2.6vw,24px);font-weight:700;max-width:30ch;letter-spacing:-.01em}
+
+  /* Colombia label demo — two versions, roast-scale change highlighted */
+  .labels{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin:22px 0 16px}
+  .label-card{margin:0;text-align:center}
+  .label-card figcaption{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--ink3);margin-bottom:10px}
+  .label-card figcaption .n{color:var(--kraft);font-weight:700;margin-right:6px}
+  .label-arrow{font-size:22px;color:var(--ink3);line-height:1}
+  .label-front{width:200px;aspect-ratio:3/4;margin:0 auto;padding:22px 16px 18px;border-radius:6px 6px 10px 10px;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--kraft) 18%,var(--card)),var(--card) 28%);
+    border:1px solid var(--rule);box-shadow:0 10px 28px -18px rgba(0,0,0,.55);
+    display:flex;flex-direction:column;align-items:center;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+  .label-front .origin{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin:0}
+  .label-front h3{font-family:ui-monospace,Menlo,monospace;font-size:22px;letter-spacing:.08em;margin:8px 0 0;font-weight:700}
+  .label-front .rule{width:42px;height:1.5px;background:var(--kraft);margin:14px 0 12px;border:0}
+  .roast{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:auto}
+  .roast span{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+  .roast-scale{display:flex;gap:7px;align-items:center}
+  .roast-dot{width:12px;height:12px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;display:block}
+  .roast-dot.on{background:var(--ink)}
+  .roast-dot.on.new{box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 85%,transparent);border-color:var(--amber)}
+  .label-front .level{margin:8px 0 0;font-size:13px;font-weight:700;letter-spacing:.04em}
+  @media(max-width:520px){.label-arrow{display:none}}
 </style>
 
 <div class="hero">
@@ -146,6 +168,50 @@
         and edits alike. Design in one place, ship to the store, done.</p>
     </div>
   </div>
+</section>
+
+<hr class="cut">
+
+<section class="wrap" id="history">
+  <p class="eyebrow">what history preserves</p>
+  <h2 class="kicker">Two versions of one Colombia label, and the roast scale that changed.</h2>
+  <div class="labels">
+    <figure class="label-card">
+      <figcaption><span class="n">v1</span> Medium · first stash</figcaption>
+      <article class="label-front label-v1">
+        <p class="origin">single origin</p>
+        <h3>COLOMBIA</h3>
+        <hr class="rule">
+        <div class="roast">
+          <span>Roast</span>
+          <div class="roast-scale" aria-label="Roast scale, 2 of 5">
+            <i class="roast-dot on"></i><i class="roast-dot on"></i>
+            <i class="roast-dot"></i><i class="roast-dot"></i><i class="roast-dot"></i>
+          </div>
+          <b class="level">Medium</b>
+        </div>
+      </article>
+    </figure>
+    <span class="label-arrow" aria-hidden="true">→</span>
+    <figure class="label-card">
+      <figcaption><span class="n">v2</span> Dark · nudge the roast scale</figcaption>
+      <article class="label-front label-v2">
+        <p class="origin">single origin</p>
+        <h3>COLOMBIA</h3>
+        <hr class="rule">
+        <div class="roast">
+          <span>Roast</span>
+          <div class="roast-scale" aria-label="Roast scale, 4 of 5">
+            <i class="roast-dot on"></i><i class="roast-dot on"></i>
+            <i class="roast-dot on new"></i><i class="roast-dot on new"></i>
+            <i class="roast-dot"></i>
+          </div>
+          <b class="level">Dark</b>
+        </div>
+      </article>
+    </figure>
+  </div>
+  <p class="note">Every save is a commit. You can always see what changed.</p>
 </section>
 
 <hr class="cut">

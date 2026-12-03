@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Coffee, Package, Ruler, Search, Leaf } from "lucide-react";
 import { browseCatalog, type BrowseCatalogResult, type Blend, type CatalogProduct } from "../lib/mcp";
-import { RefreshButton, useLanguageLocale } from "@tollbooth-dpyc/web/react";
+import { RefreshButton, useLanguageLocale, useTour } from "@tollbooth-dpyc/web/react";
 import { useT } from "../i18n";
 import { refreshLook } from "../lib/look";
+import { tour } from "../lib/tour/targets";
 
 const CACHE_KEY = "roastify:catalog:v1";
 
@@ -34,6 +35,7 @@ function ago(ms: number, locale: string): string {
 export default function CatalogPage() {
   const t = useT();
   const locale = useLanguageLocale();
+  useTour("catalog");
   const cached = readCache();
   const [data, setData] = useState<BrowseCatalogResult | null>(cached?.data ?? null);
   const [fetchedAt, setFetchedAt] = useState<number | null>(cached?.at ?? null);
@@ -74,12 +76,12 @@ export default function CatalogPage() {
   return (
     <div className="mx-auto max-w-[90rem] px-4 py-6">
       <header className="mb-5 flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-semibold tracking-tight">{t("views.catalog.title")}</h1>
+        <h1 className="text-xl font-semibold tracking-tight" {...tour("catalog.title")}>{t("views.catalog.title")}</h1>
         {fetchedAt && (
           <span className="text-xs text-stone-400 dark:text-zinc-500">{t("views.catalog.updated", { when: ago(fetchedAt, locale) })}</span>
         )}
         <div className="ml-auto flex items-center gap-2">
-          <label className="relative">
+          <label className="relative" {...tour("catalog.search")}>
             <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
             <input
               value={q}
@@ -89,7 +91,7 @@ export default function CatalogPage() {
               className="w-40 rounded-lg border border-stone-200 bg-white py-1.5 pl-8 pr-2 text-sm outline-none focus:border-amber-400 dark:border-zinc-800 dark:bg-zinc-900 sm:w-56"
             />
           </label>
-          <RefreshButton onRefresh={load} busy={loading} iconSize={24} classNames={refreshLook.toolbar} />
+          <span {...tour("catalog.refresh")}><RefreshButton onRefresh={load} busy={loading} iconSize={24} classNames={refreshLook.toolbar} /></span>
         </div>
       </header>
 
@@ -104,7 +106,7 @@ export default function CatalogPage() {
       {data && (
         <>
           {blends.length > 0 && (
-            <section className="mb-6">
+            <section className="mb-6" {...tour("catalog.coffees")}>
               <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-stone-400 dark:text-zinc-500">
                 {t("views.catalog.coffees")}
               </h2>
@@ -116,7 +118,7 @@ export default function CatalogPage() {
             </section>
           )}
 
-          <section>
+          <section {...tour("catalog.packaging")}>
             <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-stone-400 dark:text-zinc-500">
               {t("views.catalog.packaging")}
             </h2>

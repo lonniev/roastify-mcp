@@ -6,6 +6,7 @@ import { Coffee, Layers, Wand2, Wallet } from "lucide-react";
 import { SiteNav, matchesPath, useAppShell, type SiteNavItem } from "@tollbooth-dpyc/web/react";
 import { navLook } from "../lib/look";
 import { useT } from "../i18n";
+import GuideButton from "./GuideButton";
 
 export default function Nav() {
   const { session } = useAppShell();
@@ -19,6 +20,7 @@ export default function Nav() {
   ];
   const accountLinks: readonly SiteNavItem[] = [
     { href: "/profile", label: t("ui.nav.profile") },
+    { href: "/help", label: t("ui.nav.guides") },
     { href: "/wallet", label: t("ui.nav.wallet") },
   ];
   return (
@@ -36,6 +38,7 @@ export default function Nav() {
           {children}
         </Link>
       )}
+      trailing={<GuideButton />}
       account={{ npub: session.npub, links: accountLinks, onSignOut: session.signOut }}
       classNames={navLook}
     />

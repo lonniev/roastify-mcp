@@ -17,7 +17,9 @@ import {
 } from "../lib/mcp";
 import { editable, parseDesign, type DesignDoc, type DesignLayer } from "../lib/design";
 import PanelMap from "./PanelMap";
+import { useTour } from "@tollbooth-dpyc/web/react";
 import { useT, type Translate } from "../i18n";
+import { tour } from "../lib/tour/targets";
 
 const card = "rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900";
 
@@ -36,6 +38,7 @@ type Problem = Parameters<Translate>[0] | "";
 
 export default function BenchPage() {
   const t = useT();
+  useTour("bench");
   const [params, setParams] = useSearchParams();
   const [designs, setDesigns] = useState<MyProduct[]>([]);
   const [doc, setDoc] = useState<DesignDoc | null>(null);
@@ -143,6 +146,7 @@ export default function BenchPage() {
           onChange={(e) => setParams(e.target.value ? { design: e.target.value } : {})}
           aria-label={t("views.bench.which")}
           className="rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-sm dark:border-zinc-800 dark:bg-zinc-900"
+          {...tour("bench.picker")}
         >
           <option value="">{t("views.bench.choose")}</option>
           {designs.map((d) => (
@@ -151,7 +155,7 @@ export default function BenchPage() {
             </option>
           ))}
         </select>
-        <div className="ml-auto">
+        <div className="ml-auto" {...tour("bench.file")}>
           <button
             onClick={() => fileRef.current?.click()}
             title={t("views.bench.fileTitle")}
@@ -187,7 +191,7 @@ export default function BenchPage() {
 
       {doc && (
         <div className="space-y-5">
-          <PanelMap doc={doc} highlight={[...repeated.keys()]} />
+          <div {...tour("bench.map")}><PanelMap doc={doc} highlight={[...repeated.keys()]} /></div>
 
           {doc.duplicates.length > 0 && (
             <div className="flex gap-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm dark:border-amber-500/30 dark:bg-amber-500/10">
@@ -202,7 +206,7 @@ export default function BenchPage() {
             </div>
           )}
 
-          <section className={`${card} p-4`}>
+          <section className={`${card} p-4`} {...tour("bench.fields")}>
             <h2 className="mb-3 text-sm font-semibold">{t("views.bench.says")}</h2>
 
             {!fields.length && (
@@ -247,6 +251,7 @@ export default function BenchPage() {
                   onClick={make}
                   disabled={job.kind === "working"}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-amber-600 disabled:opacity-50"
+                  {...tour("bench.make")}
                 >
                   <Wand2 className="h-4 w-4" />
                   {t("views.bench.make")}

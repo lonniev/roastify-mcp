@@ -2,14 +2,16 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Layers, Wand2, Package } from "lucide-react";
 import { listMyProducts, type MyProduct } from "../lib/mcp";
-import { RefreshButton, useLanguageLocale } from "@tollbooth-dpyc/web/react";
+import { RefreshButton, useLanguageLocale, useTour } from "@tollbooth-dpyc/web/react";
 import { useT } from "../i18n";
 import { refreshLook } from "../lib/look";
+import { tour } from "../lib/tour/targets";
 
 const CACHE_KEY = "roastify:designs:v1";
 
 export default function DesignsPage() {
   const t = useT();
+  useTour("designs");
   const cached = (() => {
     try {
       const r = window.localStorage.getItem(CACHE_KEY);
@@ -49,7 +51,7 @@ export default function DesignsPage() {
       <header className="mb-5 flex items-center gap-3">
         <h1 className="text-xl font-semibold tracking-tight">{t("views.designs.title")}</h1>
         <div className="ml-auto">
-          <RefreshButton onRefresh={load} busy={loading} classNames={refreshLook.header} />
+          <span {...tour("designs.refresh")}><RefreshButton onRefresh={load} busy={loading} classNames={refreshLook.header} /></span>
         </div>
       </header>
 
@@ -64,7 +66,7 @@ export default function DesignsPage() {
       )}
 
       {!loading && !products.length && !error && (
-        <div className="rounded-xl border border-dashed border-stone-300 py-12 text-center dark:border-zinc-700">
+        <div className="rounded-xl border border-dashed border-stone-300 py-12 text-center dark:border-zinc-700" {...tour("designs.list")}>
           <Layers className="mx-auto mb-2 h-8 w-8 text-stone-300 dark:text-zinc-700" />
           <p className="text-sm text-stone-500 dark:text-zinc-400">
             {t("views.designs.empty")}
@@ -72,7 +74,7 @@ export default function DesignsPage() {
         </div>
       )}
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" {...tour("designs.list")}>
         {products.map((p) => (
           <DesignCard key={p.id} product={p} />
         ))}
@@ -113,7 +115,7 @@ function DesignCard({ product }: { product: MyProduct }) {
         <Link
           to={`/bench?design=${encodeURIComponent(product.id)}`}
           title={t("views.designs.openTitle")}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 px-2.5 py-1 text-sm transition-colors hover:bg-stone-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 px-2.5 py-1 text-sm transition-colors hover:bg-stone-50 dark:border-zinc-700 dark:hover:bg-zinc-800" {...tour("designs.open")}
         >
           <Wand2 className="h-4 w-4" />
           {t("views.designs.open")}

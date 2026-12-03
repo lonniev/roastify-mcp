@@ -32,6 +32,10 @@ jobs:
         working-directory: frontend
         run: npm ci
 
+      - name: Test
+        working-directory: frontend
+        run: npm test
+
       # The same command production runs. A break here is a break there.
       - name: Build
         working-directory: frontend
