@@ -50,22 +50,75 @@
     padding:1px 6px;font-family:ui-monospace,Menlo,monospace;font-size:.85em}
   .cut{border:0;border-top:1.5px dashed var(--rule);margin:0;opacity:.7}
 
-  /* hero */
-  .hero{position:relative;overflow:hidden;border-bottom:1.5px dashed var(--rule)}
-  .hero .wash{position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(60% 80% at 85% -10%, color-mix(in srgb, var(--kraft) 22%, transparent), transparent 70%)}
-  .hero-inner{position:relative;padding:52px 0 44px}
+  /* hero — Vienna Café Central still life as a full-bleed background.
+     Type is left-anchored on a cream scrim so it stays readable over the
+     light wall (left) and the dark walnut/brass (right) at every width.
+     Hero colors are pinned so prefers-color-scheme:dark cannot invert them
+     onto the cream field. */
+  .hero{position:relative;overflow:hidden;border-bottom:1.5px dashed var(--rule);
+    color:#14171A;min-height:32rem}
+  .hero-art{position:absolute;inset:0;display:block;margin:0}
+  .hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    object-position:left center}
+  .hero-scrim{position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,
+      rgb(230 209 188 / .97) 0%,
+      rgb(230 209 188 / .94) 26%,
+      rgb(230 209 188 / .78) 38%,
+      rgb(230 209 188 / .32) 50%,
+      rgb(230 209 188 / 0) 64%)}
+  .hero-inner{position:relative;z-index:1;padding:52px 24px 56px}
+  .hero-copy{max-width:26rem}
   .brandmark{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px}
   .dot{width:11px;height:11px;border-radius:999px;background:var(--kraft);box-shadow:0 0 0 4px color-mix(in srgb,var(--kraft) 22%,transparent)}
-  .brandmark b{font-weight:700}.brandmark span{color:var(--ink3)}
-  .headline{font-size:clamp(26px,4.2vw,40px);max-width:18em;text-wrap:balance;hyphens:manual;word-break:normal}
-  .subhead{margin:16px 0 0;font-size:clamp(15px,2vw,18px);color:var(--ink2);max-width:56ch}
+  .brandmark b{font-weight:700;color:#14171A}.brandmark span{color:#3B4248}
+  .headline{font-size:clamp(26px,3.6vw,32px);max-width:18em;text-wrap:balance;hyphens:manual;word-break:normal;color:#14171A}
+  .subhead{margin:16px 0 0;font-size:clamp(15px,2vw,18px);color:#3B4248;max-width:36ch;text-wrap:pretty}
   .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
   .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:9px;
     padding:12px 20px;font-family:ui-monospace,Menlo,monospace;font-size:14px;white-space:nowrap}
   .btn.primary{background:var(--dieline);color:#0b1211}
   .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
   .btn.ghost:hover{border-color:var(--dieline)}
+  /* Hero CTAs sit on the cream scrim. White type on the teal fill meets WCAG AA;
+     ghost buttons get a solid cream fill so they don't go transparent over walnut. */
+  .hero .btn.primary{color:#fff}
+  .hero .btn.ghost{background:#FBFCFA;color:#14171A;border:1.5px solid #8A7A68}
+  .hero .btn.ghost:hover{border-color:#0D7C7F}
+  @media(min-width:768px){
+    .hero{min-height:36rem}
+    .hero-inner{padding:56px 32px 64px}
+    .hero-copy{max-width:34rem}
+    .hero-art img{object-position:20% center}
+    .hero-scrim{background:linear-gradient(90deg,
+      rgb(230 209 188 / .97) 0%,
+      rgb(230 209 188 / .94) 34%,
+      rgb(230 209 188 / .70) 48%,
+      rgb(230 209 188 / .22) 60%,
+      rgb(230 209 188 / 0) 72%)}
+  }
+  @media(min-width:1024px){
+    .hero{min-height:40rem}
+    .hero-inner{padding:64px 48px 72px}
+    .hero-copy{max-width:36rem}
+    .hero-art img{object-position:left center}
+    .hero-scrim{background:linear-gradient(90deg,
+      rgb(230 209 188 / .94) 0%,
+      rgb(230 209 188 / .90) 32%,
+      rgb(230 209 188 / .62) 46%,
+      rgb(230 209 188 / .20) 56%,
+      rgb(230 209 188 / 0) 68%)}
+  }
+  @media(max-width:719px){
+    .hero{min-height:0}
+    .hero-art img{object-position:78% 50%}
+    .hero-scrim{background:linear-gradient(180deg,
+      rgb(230 209 188 / .97) 0%,
+      rgb(230 209 188 / .95) 58%,
+      rgb(230 209 188 / .62) 76%,
+      rgb(230 209 188 / 0) 100%)}
+    .hero-copy{max-width:36rem}
+  }
 
   /* screenshot slot */
   .shot{margin:34px 0 0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;
@@ -126,8 +179,23 @@
 </style>
 
 <div class="hero">
-  <div class="wash" aria-hidden="true"></div>
-  <div class="wrap hero-inner">
+  <picture class="hero-art">
+    <source type="image/avif"
+            srcset="vienna-cafe-640.avif 640w, vienna-cafe-960.avif 960w, vienna-cafe-1280.avif 1280w, vienna-cafe-2560.avif 2560w"
+            sizes="100vw">
+    <source type="image/webp"
+            srcset="vienna-cafe-640.webp 640w, vienna-cafe-960.webp 960w, vienna-cafe-1280.webp 1280w, vienna-cafe-2560.webp 2560w"
+            sizes="100vw">
+    <img src="vienna-cafe-1280.jpg"
+         srcset="vienna-cafe-640.jpg 640w, vienna-cafe-960.jpg 960w, vienna-cafe-1280.jpg 1280w"
+         sizes="100vw"
+         width="1280" height="720"
+         alt="A marble table at Café Central: Good Brew coffee boxes standing beside a Melange demitasse and books by Mises, Hayek and Menger, with the walnut and brass room behind them."
+         decoding="async" fetchpriority="high">
+  </picture>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
     <div class="brandmark">
       <span class="dot"></span>
       <b>Roastify</b> <span>Design Bench</span>
@@ -141,16 +209,19 @@
       <a class="btn ghost" href="/help">Guide</a>
       <a class="btn ghost" href="#start">How to get started</a>
     </div>
-
-    <figure class="shot" style="margin-bottom:0">
-      <picture>
-        <img src="courier-hero.jpg" width="2000" height="1327" loading="eager"
-             alt="The Design Courier running on merchant.roastify.app: three floating windows — a git version picker, the fetchable-designs library, and the courier panel — over the live Roastify product list."
-             onerror="this.closest('figure').querySelector('.ph').style.display='grid';this.style.display='none'">
-      </picture>
-      <div class="ph" style="display:none">☕ Courier panel — screenshot goes here<br>(the courier open on a real product)</div>
-    </figure>
+    </div>
   </div>
+</div>
+
+<div class="wrap">
+  <figure class="shot">
+    <picture>
+      <img src="courier-hero.jpg" width="2000" height="1327" loading="eager"
+           alt="The Design Courier running on merchant.roastify.app: three floating windows — a git version picker, the fetchable-designs library, and the courier panel — over the live Roastify product list."
+           onerror="this.closest('figure').querySelector('.ph').style.display='grid';this.style.display='none'">
+    </picture>
+    <div class="ph" style="display:none">☕ Courier panel — screenshot goes here<br>(the courier open on a real product)</div>
+  </figure>
 </div>
 
 <section class="wrap">
