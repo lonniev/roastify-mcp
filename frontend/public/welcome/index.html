@@ -72,7 +72,8 @@
   .brandmark{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px}
   .dot{width:11px;height:11px;border-radius:999px;background:var(--kraft);box-shadow:0 0 0 4px color-mix(in srgb,var(--kraft) 22%,transparent)}
   .brandmark b{font-weight:700;color:#14171A}.brandmark span{color:#3B4248}
-  .headline{font-size:clamp(26px,3.6vw,32px);max-width:18em;text-wrap:balance;hyphens:manual;word-break:normal;color:#14171A}
+  .headline{font-size:clamp(22px,6.4vw,32px);line-height:1.2;color:#14171A}
+  .headline-line{display:block;white-space:nowrap}
   .subhead{margin:16px 0 0;font-size:clamp(15px,2vw,18px);color:#3B4248;max-width:36ch;text-wrap:pretty}
   .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
   .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:9px;
@@ -200,7 +201,11 @@
       <span class="dot"></span>
       <b>Roastify</b> <span>Design Bench</span>
     </div>
-    <h1 class="headline">Run a coffee portfolio without editing one box by hand.</h1>
+    <h1 class="headline">
+      <span class="headline-line">Craft Coffee Branding</span>
+      <span class="headline-line">across your Portfolio</span>
+      <span class="headline-line">using your Agent</span>
+    </h1>
     <p class="subhead">Roastify’s Design Studio lays out beautiful boxes — one at a time, by hand,
       with no history and no undo. The Design Bench adds the three things a growing catalog needs:
       version control, bulk AI editing, and a straight line to Shopify.</p>
