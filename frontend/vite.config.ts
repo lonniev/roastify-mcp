@@ -33,7 +33,7 @@ export default defineConfig({
       mcpUrl: "https://roastify-mcp.fastmcp.app/mcp",
       toolPrefix: "roastify",
       source: "https://github.com/lonniev/roastify-mcp",
-      registryName: "io.github.lonniev/roastify-mcp",
+      registryName: "com.tollbooth-dpyc/roastify-mcp",
       body: "agent-guide.md",
       links: [{ label: "Roastify", url: "https://roastify.app" }],
     }),
