@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.lonniev/roastify-mcp",
+  "name": "com.tollbooth-dpyc/roastify-mcp",
   "title": "Roastify",
   "description": "Roastify coffee catalog and packaging artwork — a Tollbooth DPYC™ Operator",
   "websiteUrl": "https://roastify.tollbooth-dpyc.com",

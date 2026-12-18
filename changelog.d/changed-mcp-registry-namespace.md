@@ -1,0 +1,1 @@
+- The Official MCP Registry name is now `com.tollbooth-dpyc/roastify-mcp`. A `v*` tag, or a manual run, asks the fleet publisher on dpyc-community to publish it.
